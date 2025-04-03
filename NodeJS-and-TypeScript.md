@@ -72,3 +72,37 @@ Or run with production mode
 $npm run start
 ```
 
+## 3. Convert to OOP
+```
+import express, { Application, Request, Response } from "express";
+
+class Server {
+  private app: Application;
+  private port: number;
+
+  constructor(port: number = 3000) {
+    this.app = express();
+    this.port = port;
+    this.setupRoutes();
+  }
+
+  private setupRoutes(): void {
+    this.app.get("/", this.handleRoot.bind(this));
+  }
+
+  private handleRoot(req: Request, res: Response): void {
+    res.status(200).json({ message: "Hello World!" });
+  }
+
+  public start(): void {
+    this.app.listen(this.port, () => {
+      console.log(`Example app listening on port ${this.port}`);
+    });
+  }
+}
+
+// Create and start the server
+const server = new Server();
+server.start();
+```
+
