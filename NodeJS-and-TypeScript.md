@@ -295,3 +295,56 @@ $npm install --save-dev @types/pg
 $npm install --save-dev @types/node @types/validator
 ```
 
+### 6.1 Create file `.env`
+```
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_USERNAME=user01
+POSTGRES_PASSWORD=password01
+POSTGRES_DATABASE_NAME=demodb
+
+REDIS_HOST=localhost
+REDIS_PORT=6379
+```
+
+### 6.2 Edit file `tsconfig.json`
+```
+"experimentalDecorators": true, 
+"emitDecoratorMetadata": true,
+```
+
+### 6.3 Create file `database.ts`
+```
+// Working with postgresql and sequelize
+import { Sequelize } from "sequelize-typescript";
+import { MyProduct } from "./models/product_model";
+
+export class Database {
+  private static instance: Database;
+  private sequelize: Sequelize;
+
+  private constructor() {
+    this.sequelize = new Sequelize({
+      database: process.env.POSTGRES_DATABASE_NAME,
+      dialect: "postgres",
+      host: process.env.POSTGRES_HOST,
+      password: process.env.POSTGRES_PASSWORD,
+      username: process.env.POSTGRES_USERNAME,
+      models: [MyProduct], //  your models
+    });
+    this.sequelize.sync({ force: true });
+  }
+
+  public static getInstance(): Database {
+    if (!Database.instance) {
+      Database.instance = new Database();
+    }
+    return Database.instance;
+  }
+
+  public getSequelize(): Sequelize {
+    return this.sequelize;
+  }
+}
+```
+
