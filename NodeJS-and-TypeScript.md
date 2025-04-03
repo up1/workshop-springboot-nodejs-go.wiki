@@ -53,6 +53,15 @@ $tcs
 $node dist/server.js
 ```
 
+Config file `package.json`
+```
+"scripts": {
+    "dev": "ts-node server.ts",
+    "start": "tsc --outDir ./dist && node ./dist/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+```
+
 Or run with dev mode
 ```
 $npm run dev 
