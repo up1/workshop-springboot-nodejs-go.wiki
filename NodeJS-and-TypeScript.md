@@ -82,6 +82,8 @@ class Server {
 
   constructor(port: number = 3000) {
     this.app = express();
+    this.app.use(express.json());
+    this.app.use(express.urlencoded({ extended: true }));
     this.port = port;
     this.setupRoutes();
   }
@@ -436,13 +438,20 @@ export class Product {
     console.log("Creating product:", newProduct);
     const product = new MyProduct({
       name: newProduct.name,
+      code: newProduct.code,
       price: newProduct.price,
       quantity: newProduct.quantity,
     });
     try {
-      await product.save();
+      const savedProduct = await product.save();
       console.log("Product created successfully.");
-      res.status(201).json(newProduct);
+      res.status(201).json({
+        id: savedProduct.id,
+        name: savedProduct.name,
+        code: savedProduct.code,
+        price: savedProduct.price,
+        quantity: savedProduct.quantity,
+      });
     } catch (error: any) {
       console.error("Error creating product:", error);
       res.status(500).json({
