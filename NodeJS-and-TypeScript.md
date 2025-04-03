@@ -286,3 +286,9 @@ describe('Express API', () => {
 });
 ```
 
+## 6. Working with PostgreSQL
+```
+$npm install pg sequelize-typescript
+$npm install --save-dev @types/pg
+```
+
