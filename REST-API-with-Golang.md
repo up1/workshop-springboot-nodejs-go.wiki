@@ -275,4 +275,47 @@ func GetProductByID(c echo.Context) error {
 ...
 ```
 
+## 9. Validate input in handler
+```
+func CreateProduct(c echo.Context) error {
+	var p models.Product
+	// Bind request body to product struct
+	if err := c.Bind(&p); err != nil {
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid request"})
+	}
 
+	// Define JSON schema for validation
+	schema := `{
+		"type": "object",
+		"required": ["name", "code", "quantity", "price"],
+		"properties": {
+			"name": {"type": "string", "minLength": 1},
+			"code": {"type": "string", "minLength": 1},
+			"quantity": {"type": "number", "minimum": 0},
+			"price": {"type": "number", "minimum": 0}
+		}
+	}`
+
+	loader := gojsonschema.NewStringLoader(schema)
+	document := gojsonschema.NewGoLoader(p)
+
+	result, err := gojsonschema.Validate(loader, document)
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Schema validation error"})
+	}
+
+	if !result.Valid() {
+		return c.JSON(http.StatusBadRequest, echo.Map{"error": "Invalid product data"})
+	}
+
+	err = db.DB.QueryRow(
+		"INSERT INTO products(name, code, quantity, price) VALUES($1, $2, $3, $4) RETURNING id",
+		p.Name, p.Code, p.Quantity, p.Price,
+	).Scan(&p.ID)
+	if err != nil {
+		return c.JSON(http.StatusInternalServerError, echo.Map{"error": "Failed to insert product"})
+	}
+
+	return c.JSON(http.StatusCreated, p)
+}
+```
