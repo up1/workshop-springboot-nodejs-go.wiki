@@ -230,4 +230,49 @@ Run
 $go run main.go 
 ```
 
+## 8. Working with Structured log
+
+Edit file `main.go`
+```
+package main
+
+import (
+	"demo/db"
+	"demo/handlers"
+	"demo/redis"
+	"log/slog"
+	"os"
+
+	"github.com/labstack/echo/v4"
+	slogecho "github.com/samber/slog-echo"
+)
+
+func main() {
+	db.Init()
+	redis.Init()
+
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	slog.SetDefault(logger)
+
+	e := echo.New()
+	e.Use(slogecho.New(logger))
+
+	e.GET("/product/:id", handlers.GetProductByID)
+	e.POST("/product", handlers.CreateProduct)
+
+	e.Logger.Fatal(e.Start(":8080"))
+}
+
+```
+
+Write log
+```
+func GetProductByID(c echo.Context) error {
+	id := c.Param("id")
+
+	// Write log
+	slog.Info("Fetching product", "id", id, "method", c.Request().Method, "path", c.Request().URL.Path)
+...
+```
+
 
