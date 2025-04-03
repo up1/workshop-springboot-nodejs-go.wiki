@@ -400,15 +400,6 @@ export class Product {
   constructor(app: Application) {
     this.app = app;
     this.database = Database.getInstance();
-    this.database
-      .getSequelize()
-      .sync()
-      .then(() => {
-        console.log("Database synchronized successfully.");
-      })
-      .catch((error: Error) => {
-        console.error("Error synchronizing database:", error);
-      });
     this.setupRoutes();
   }
 
@@ -480,4 +471,5 @@ export class Product {
     });
   }
 }
+
 ```
