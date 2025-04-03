@@ -489,7 +489,7 @@ export class Product {
 
 ```
 
-## 7. Add ESLint
+## 7. Add [ESLint](https://eslint.org/)
 ```
 $npm install --save-dev eslint @eslint/js typescript-eslint
 ```
