@@ -289,6 +289,9 @@ describe('Express API', () => {
 ## 6. Working with PostgreSQL
 ```
 $npm install pg sequelize-typescript
+$npm install sequelize reflect-metadata sequelize-typescript
+
 $npm install --save-dev @types/pg
+$npm install --save-dev @types/node @types/validator
 ```
 
