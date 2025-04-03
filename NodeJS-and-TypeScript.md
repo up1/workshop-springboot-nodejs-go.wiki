@@ -488,3 +488,31 @@ export class Product {
 }
 
 ```
+
+## 7. Add ESLint
+```
+$npm install --save-dev eslint @eslint/js typescript-eslint
+```
+
+Create file `eslint.config.mjs`
+```
+// @ts-check
+
+import eslint from '@eslint/js';
+import tseslint from 'typescript-eslint';
+
+export default tseslint.config(
+  eslint.configs.recommended,
+  tseslint.configs.recommended,
+);
+```
+
+Edit file `package.json`
+```
+"lint": "eslint '**/*.ts'"
+```
+
+Run
+```
+$npm run lint
+```
