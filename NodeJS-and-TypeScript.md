@@ -398,7 +398,9 @@ export class Product {
   constructor(app: Application) {
     this.app = app;
     this.database = Database.getInstance();
-    this.database.getSequelize().sync()
+    this.database
+      .getSequelize()
+      .sync()
       .then(() => {
         console.log("Database synchronized successfully.");
       })
@@ -420,7 +422,7 @@ export class Product {
     const product = new MyProduct({
       name: newProduct.name,
       price: newProduct.price,
-      quantity: newProduct.quantity
+      quantity: newProduct.quantity,
     });
     try {
       await product.save();
@@ -429,19 +431,28 @@ export class Product {
     } catch (error: any) {
       console.error("Error creating product:", error);
       res.status(500).json({
-      message: "Error creating product",
-      error: error.message
+        message: "Error creating product",
+        error: error.message,
       });
     }
   }
-  
-  private getProductById(req: Request, res: Response): void {
+
+  private async getProductById(req: Request, res: Response): Promise<void> {
     const productId = req.params.id;
-    res.status(200).json({ 
-        id: productId,
-        name: "Sample Product",
-        price: 100.50,
-        description: "This is a sample product description."
+
+    const product = await MyProduct.findByPk(productId);
+    if (!product) {
+      console.log("Product not found");
+      res.status(404).json({ message: "Product not found" });
+      return;
+    }
+    console.log("Product found:", product);
+
+    res.status(200).json({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      quantity: product.quantity,
     });
   }
 }
