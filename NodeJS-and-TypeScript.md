@@ -1,4 +1,10 @@
 # Workshop NodeJS and TypeScript
+* Express
+* Validation data
+  * [Joi](https://www.npmjs.com/package/joi)
+* Manage database
+  * [ORM:Sequelize](https://sequelize.org/)
+  * [Postgresql](https://www.npmjs.com/package/pg)
 
 ## 1. Setup project with TypeScript
 
