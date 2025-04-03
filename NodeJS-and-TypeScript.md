@@ -545,5 +545,39 @@ $npm run lint
 ## 8. Structured log in nodejs
 * [Reference](https://betterstack.com/community/guides/logging/best-nodejs-logging-libraries/)
 
+Use pino-http with express
 ```
+$npm install pino-http
+```
+
+Edit file `server.ts`
+```
+import express, { Application, Request, Response } from "express";
+import { Product } from "./product";
+
+import logger from "pino-http";
+
+export class Server {
+  private app: Application;
+  private port: number;
+
+  constructor(port: number = 3000) {
+    this.app = express();
+    this.app.use(express.json());
+    this.app.use(express.urlencoded({ extended: true }));
+
+    this.app.use(logger());
+
+    this.port = port;
+    this.setupRoutes();
+  }
+
+  ...
+
+  private handleRoot(req: Request, res: Response): void {
+    req.log.info({key: "value"}, "Demo structured log");
+    res.status(200).json({ message: "Hello World!" });
+  }
+  ...
+}
 ```
