@@ -89,6 +89,17 @@ REDIS_HOST=localhost
 REDIS_PORT=6379
 ```
 
+Create products table
+```
+CREATE TABLE products (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    code VARCHAR(50),
+    quantity INT,
+    price NUMERIC(10, 2)
+);
+```
+
 ## 5. Create file  `redis/redis.go`
 * Create connection to redis
 
