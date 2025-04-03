@@ -77,6 +77,18 @@ Install dependencies
 $go mod tidy
 ```
 
+Create .env file
+```
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_USERNAME=user01
+POSTGRES_PASSWORD=password01
+POSTGRES_DATABASE_NAME=demodb
+
+REDIS_HOST=localhost
+REDIS_PORT=6379
+```
+
 ## 5. Create file  `redis/redis.go`
 * Create connection to redis
 
