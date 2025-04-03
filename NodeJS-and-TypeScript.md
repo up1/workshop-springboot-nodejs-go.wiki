@@ -57,7 +57,7 @@ Config file `package.json`
 ```
 "scripts": {
     "dev": "ts-node server.ts",
-    "start": "tsc --outDir ./dist && node ./dist/server.js",
+    "start": "rm -rf ./dist && tsc --outDir ./dist && node ./dist/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   }
 ```
