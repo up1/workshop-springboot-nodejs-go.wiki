@@ -157,39 +157,16 @@ export class Product {
 
 Add product to File `server.ts`
 ```
-import { Application, Request, Response } from "express";
-
-export class Product {
-  private app: Application;
-
-  constructor(app: Application) {
-    this.app = app;
+...
+constructor(port = 3000) {
+    this.app = express();
+    this.app.use(express.json());
+    this.app.use(express.urlencoded({ extended: true }));
+    this.port = port;
     this.setupRoutes();
+    new Product(this.app);
   }
-
-  private setupRoutes(): void {
-    this.app.get("/product/:id", this.getProductById.bind(this));
-    this.app.post("/product", this.createProduct.bind(this));
-  }
-
-  private createProduct(req: Request, res: Response): void {
-    const newProduct = req.body;
-    res.status(201).json({ 
-        message: "Product created successfully",
-        product: newProduct
-    });
-  }
-  
-  private getProductById(req: Request, res: Response): void {
-    const productId = req.params.id;
-    res.status(200).json({ 
-        id: productId,
-        name: "Sample Product",
-        price: 100.50,
-        description: "This is a sample product description."
-    });
-  }
-}
+...
 ```
 
 ## 5. Add test to project
